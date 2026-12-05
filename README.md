@@ -1,41 +1,32 @@
-# Hermes Agent Workspace
+# SayHi Reader
 
-A clean, single-purpose workspace for **NousResearch Hermes Agent**.
+Android helper for collecting chat text that SayHi exposes through its Accessibility tree, then sharing that text to ChatGPT for Hindi translation and Iraqi Arabic reply help.
 
-This repository contains deployment notes and a GitHub Codespaces development environment. It does not fork or vendor Hermes itself; the official installer installs the upstream project.
+## Build APK
 
-## Start in GitHub Codespaces
+1. Open the **Actions** tab in this repository.
+2. Select **Build SayHi Reader APK** and choose **Run workflow** on branch `sayhi-reader`.
+3. Open the completed run and download the `SayHiReader-debug-apk` artifact.
+4. Extract the artifact and install `app-debug.apk` on the Android phone.
 
-1. Open this repository on GitHub.
-2. Select **Code → Codespaces → Create codespace on main**.
-3. Wait for the environment setup to finish.
-4. In the Codespaces terminal, run:
+The workflow also runs when app source files are pushed to `sayhi-reader`.
 
-   ```bash
-   hermes setup
-   ```
+## First-time setup
 
-5. Configure the model provider in the setup wizard. Choose **Custom Endpoint** for an OpenAI-compatible provider such as Numes AI, then enter its base URL, model ID, and API key when prompted.
-6. Configure Telegram from the native gateway setup:
+1. Install and open SayHi Reader.
+2. Tap **Open Accessibility Settings**.
+3. Enable **SayHi Reader overlay**.
+4. Open SayHi and enter the group chat. Tap the floating **SR** button.
+5. Choose ChatGPT in the Android share sheet and submit the prepared prompt.
 
-   ```bash
-   hermes gateway setup
-   hermes gateway run
-   ```
+## Important limitations
 
-Read [SETUP.md](SETUP.md) before exposing any web interface or adding credentials.
+- The app reads only text exposed by SayHi's Android Accessibility tree. If SayHi renders messages as images or hides their text from accessibility, those messages will not be captured.
+- It collects the currently exposed screen content, not the entire chat history or messages that have not been loaded.
+- Android shares the text to ChatGPT; it does not call a paid API or automatically submit messages. You choose the ChatGPT target and send the request.
+- No local AI model, API key, subscription, or paid service is included.
+- This is an initial build and must be tested on the target phone and SayHi version.
 
-## Important limits
+## Privacy
 
-- Codespaces is a development environment, **not an always-on VPS**. It can stop or be reclaimed; a stopped Codespace cannot receive Telegram messages.
-- GitHub Actions runners are temporary jobs, not a persistent Hermes host.
-- No paid provider or paid fallback is configured by this repository.
-- Device-specific work cannot run while that device is offline unless a separate, tested remote-execution connection is configured.
-- Hermes' own memory, sessions, subagents, skills, MCP integrations, and cron features remain native Hermes features.
-
-## Upstream
-
-- [Hermes Agent source](https://github.com/NousResearch/hermes-agent)
-- [Official documentation](https://hermes-agent.nousresearch.com/docs)
-- [Quickstart](https://hermes-agent.nousresearch.com/docs/getting-started/quickstart)
-- [Messaging Gateway](https://hermes-agent.nousresearch.com/docs/user-guide/messaging)
+Text is collected only after the floating button is tapped. Review the text before sharing it. Do not share private group messages without considering the participants' privacy.
