@@ -4,4 +4,4 @@
     android:notificationTimeout="150"
     android:canRetrieveWindowContent="true"
     android:accessibilityFlags="flagReportViewIds|flagRetrieveInteractiveWindows"
-    android:description="Reads visible chat text only when you tap the floating button." />
+    android:description="@string/accessibility_description" />
