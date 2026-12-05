@@ -1,32 +1,32 @@
 # SayHi Reader
 
-Android helper for collecting chat text that SayHi exposes through its Accessibility tree, then sharing that text to ChatGPT for Hindi translation and Iraqi Arabic reply help.
+A free Android helper for reading the text that SayHi exposes through Android Accessibility, then handing the conversation to ChatGPT for Hindi translation and Iraqi Arabic reply drafting.
 
-## Build APK
+## Included in this build
 
-1. Open the **Actions** tab in this repository.
-2. Select **Build SayHi Reader APK** and choose **Run workflow** on branch `sayhi-reader`.
-3. Open the completed run and download the `SayHiReader-debug-apk` artifact.
-4. Extract the artifact and install `app-debug.apk` on the Android phone.
+- Floating **SR** button, visible only while SayHi is the active app.
+- One-tap collection of currently visible/accessibility-exposed text.
+- A prepared ChatGPT prompt requesting line-by-line Hindi translation, Iraqi dialect explanations, speaker/reply context, a short conversation summary, and a suggested Iraqi Arabic reply with Hindi meaning and pronunciation.
+- Human approval: review, copy and send the suggested reply yourself.
 
-The workflow also runs when app source files are pushed to `sayhi-reader`.
+## Install and use
 
-## First-time setup
-
-1. Install and open SayHi Reader.
-2. Tap **Open Accessibility Settings**.
-3. Enable **SayHi Reader overlay**.
-4. Open SayHi and enter the group chat. Tap the floating **SR** button.
-5. Choose ChatGPT in the Android share sheet and submit the prepared prompt.
+1. Install the APK from the GitHub Actions artifact.
+2. Open SayHi Reader and tap **Enable Accessibility**.
+3. Enable **SayHi Reader overlay** in Android Accessibility settings.
+4. Open a SayHi chat. The floating **SR** button should appear.
+5. Tap **SR**, choose ChatGPT from Android's share sheet, and submit the prepared prompt.
+6. Review the translation and suggested reply. Copy the reply, return to SayHi, and send it yourself.
 
 ## Important limitations
 
-- The app reads only text exposed by SayHi's Android Accessibility tree. If SayHi renders messages as images or hides their text from accessibility, those messages will not be captured.
-- It collects the currently exposed screen content, not the entire chat history or messages that have not been loaded.
-- Android shares the text to ChatGPT; it does not call a paid API or automatically submit messages. You choose the ChatGPT target and send the request.
-- No local AI model, API key, subscription, or paid service is included.
-- This is an initial build and must be tested on the target phone and SayHi version.
+- This app does not contain an AI model and does not call ChatGPT's API. It relies on the ChatGPT app through Android's share sheet; you must choose ChatGPT and submit the prompt.
+- No API key, paid API, subscription purchase, or local model is included. Normal ChatGPT account usage limits still apply.
+- Android Accessibility can read only text that SayHi exposes in its accessibility tree. If messages are rendered in a way that hides text, they will not be captured. This build does not include screenshot OCR.
+- It reads currently exposed screen content only, not guaranteed full chat history or unloaded messages. The order and speaker labels depend on what SayHi exposes.
+- It does not type or send messages in SayHi. You approve and send every reply.
+- The app must be tested on the target Infinix Android 10 phone and current SayHi version. A successful APK build does not prove that SayHi exposes its messages to Accessibility.
 
 ## Privacy
 
-Text is collected only after the floating button is tapped. Review the text before sharing it. Do not share private group messages without considering the participants' privacy.
+Text is collected only after you tap the floating button and is then offered to the Android share sheet. Review the content before sharing private conversations.
